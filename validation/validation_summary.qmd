@@ -1,0 +1,148 @@
+---
+title: "TrialLens Validation Summary"
+subtitle: "Computerised System Validation evidence pack"
+date: today
+format:
+  html:
+    toc: true
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+params:
+  triallens_version: "0.1.0"
+---
+
+```{r setup}
+library(knitr)
+root <- rprojroot::find_root(rprojroot::has_file("app.R"))
+options(box.path = root)
+knitr::opts_knit$set(root.dir = root)
+```
+
+## Purpose and scope
+
+This report is the validation evidence pack for **TrialLens
+`r params$triallens_version`**, a configurable CDISC ADaM clinical data review
+application. It documents the system requirements, traces each to its
+implementation and the automated test that verifies it, and records the result
+of executing the test suites and quality gates.
+
+It is intended to be reviewed and signed by the sponsor's quality function
+(see *Approval* below). The evidence here is generated from the same automated
+checks that run in continuous integration on every change.
+
+## System overview
+
+- **Logic core:** internal R package `{triallens}` (configuration, ingestion,
+  ADaM validation, mapping, audit, exporters).
+- **Application:** rhino/Shiny app with six review modules in `app/view`.
+- **Deployment:** multi-stage Docker image fronted by ShinyProxy with
+  header-based authentication and an append-only audit trail.
+
+## Requirements traceability matrix
+
+```{r rtm}
+rtm <- read.csv(
+  file.path(root, "validation", "requirements_traceability_matrix.csv"),
+  stringsAsFactors = FALSE
+)
+knitr::kable(rtm, col.names = c(
+  "Req ID", "Category", "Requirement", "Implementation",
+  "Verification", "Test ID"
+))
+```
+
+Every requirement above references a test file that exists in the repository:
+
+```{r rtm-check}
+tids <- unique(rtm$test_id)
+missing <- tids[!file.exists(file.path(root, tids))]
+stopifnot(length(missing) == 0)
+cat(sprintf(
+  "All %d referenced test artefacts are present (0 missing).\n", length(tids)
+))
+```
+
+## Internal package test results
+
+```{r pkg-tests}
+res <- as.data.frame(testthat::test_local(
+  file.path(root, "triallens"), reporter = "silent", stop_on_failure = FALSE
+))
+summary_tbl <- data.frame(
+  Metric = c("Tests passed", "Failed", "Warnings", "Skipped", "Test files"),
+  Value = c(sum(res$passed), sum(res$failed), sum(res$warning),
+            sum(res$skipped), length(unique(res$file)))
+)
+knitr::kable(summary_tbl)
+stopifnot(sum(res$failed) == 0)
+```
+
+## Coverage gate
+
+```{r coverage}
+cov <- covr::package_coverage(file.path(root, "triallens"), quiet = TRUE)
+pct <- covr::percent_coverage(cov)
+cat(sprintf("Internal package coverage: %.1f%% (gate: >= 85%%)\n", pct))
+stopifnot(pct >= 85)
+```
+
+## Module test results
+
+```{r module-tests}
+mres <- as.data.frame(testthat::test_dir(
+  file.path(root, "tests", "testthat"),
+  reporter = "silent", stop_on_failure = FALSE
+))
+msummary <- data.frame(
+  Metric = c("Tests passed", "Failed", "Warnings", "Skipped", "Test files"),
+  Value = c(sum(mres$passed), sum(mres$failed), sum(mres$warning),
+            sum(mres$skipped), length(unique(mres$file)))
+)
+knitr::kable(msummary)
+stopifnot(sum(mres$failed) == 0)
+```
+
+The end-to-end (`test-e2e-app.R`) test is browser-driven; it executes in CI
+where headless Chrome is available and is skipped in environments without a
+browser. Its result is recorded in the CI run referenced at sign-off.
+
+## Environment
+
+```{r env}
+si <- sessionInfo()
+cat("R version:", si$R.version$version.string, "\n")
+cat("Platform:", si$platform, "\n")
+key <- c("shiny", "rtables", "tern", "ggsurvfit", "pointblank", "arrow",
+         "flextable", "officer")
+ip <- installed.packages()
+present <- intersect(key, rownames(ip))
+knitr::kable(data.frame(
+  Package = present,
+  Version = ip[present, "Version"]
+), row.names = FALSE)
+```
+
+## Approval
+
+This report constitutes the test-execution evidence. To produce the **signed**
+validation record:
+
+1. Run `quarto render validation/validation_summary.qmd` in the validated
+   environment (or download the artefact from the corresponding CI run); record
+   the CI run URL and commit SHA.
+2. Confirm every requirement in the RTM is traced and all suites report zero
+   failures and coverage at or above the gate.
+3. Complete and sign the table below. Retain the signed PDF with the released
+   image digest in the validation file.
+
+| Role | Name | Signature | Date |
+|---|---|---|---|
+| Author / System Owner | | | |
+| Independent Reviewer | | | |
+| Quality Assurance | | | |
+
+> Release reference — commit SHA: `__________`  ·
+> image digest: `__________`  ·  CI run: `__________`

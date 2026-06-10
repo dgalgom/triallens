@@ -1,0 +1,30 @@
+req_id,category,requirement,implementation,verification,test_id
+REQ-CFG-01,Configuration,App is configured for a new study by editing a single YAML file,config/study.yml validated against config/study.schema.yml,Unit test of tl_read_config/tl_validate_config,triallens/tests/testthat/test-config.R
+REQ-CFG-02,Configuration,Invalid configuration fails fast reporting all errors,tl_validate_config collects all errors before failing,Unit test asserts multiple errors reported,triallens/tests/testthat/test-config.R
+REQ-CFG-03,Configuration,Unknown module keys are rejected on boot,Schema-driven module key check in tl_validate_config,Unit test of unknown-module rejection,triallens/tests/testthat/test-config.R
+REQ-ING-01,Ingestion,Read ADaM datasets in xpt format,tl_read_dataset format=xpt via haven,Unit test reads an xpt fixture,triallens/tests/testthat/test-ingest.R
+REQ-ING-02,Ingestion,Read ADaM datasets in parquet format,tl_read_dataset format=parquet via arrow,Unit test reads a parquet fixture,triallens/tests/testthat/test-ingest.R
+REQ-ING-03,Ingestion,Read ADaM datasets in rds format,tl_read_dataset format=rds,Unit test reads an rds fixture,triallens/tests/testthat/test-ingest.R
+REQ-VAL-01,Validation,Validate ADaM structure on load with required variables per class,tl_validate_adam/tl_validate_study pointblank agents,Unit test of required-variable checks,triallens/tests/testthat/test-validate_adam.R
+REQ-VAL-02,Validation,Surface validation failures in-app,Data Quality module renders pointblank report and pass/fail,Module test renders report for a dataset,tests/testthat/test-mod_data_quality.R
+REQ-MAP-01,Mapping,Map study variable names onto canonical columns,tl_apply_mapping adds TL_TRT/TL_VISIT/TL_VISITN/TL_SUBJID,Unit test asserts canonical columns added,triallens/tests/testthat/test-mapping.R
+REQ-MAP-02,Mapping,Reference treatment arm ordered first for comparisons,tl_treatment_levels places ref level first,Unit test of level ordering,triallens/tests/testthat/test-mapping.R
+REQ-AUTH-01,Security,Read authenticated user from configurable HTTP header,tl_user_from_request (case-insensitive HTTP_ prefix),Unit test of header parsing + fallback,triallens/tests/testthat/test-auth.R
+REQ-AUD-01,Security,Append-only JSONL audit trail of meaningful actions,tl_audit appends one JSONL record per event,Unit test asserts append + ISO-8601 timestamp,triallens/tests/testthat/test-audit.R
+REQ-AUD-02,Security,Auditing can be disabled by configuration,tl_audit respects audit.enabled,Unit test asserts nothing written when disabled,triallens/tests/testthat/test-audit.R
+REQ-EXP-01,Exports,Export tables to docx,tl_export_table format=docx via flextable/officer,Unit test writes a docx and asserts file,triallens/tests/testthat/test-exporters.R
+REQ-EXP-02,Exports,Export tables to pdf,tl_export_table format=pdf via formatters,Unit test writes a pdf and asserts file,triallens/tests/testthat/test-exporters.R
+REQ-EXP-03,Exports,Export plots to png/svg,tl_export_plot via ggsave,Unit test writes png/svg and asserts file,triallens/tests/testthat/test-exporters.R
+REQ-MOD-01,Modules,Study Overview shows disposition + tern demographics,app/view/mod_study_overview.R,Module test builds demographics rtable,tests/testthat/test-mod_study_overview.R
+REQ-MOD-02,Modules,Adverse Events summary with severity/relatedness filters + risk plot,app/view/mod_adverse_events.R,Module tests build AE table + risk frame + filter,tests/testthat/test-mod_adverse_events.R
+REQ-MOD-03,Modules,AE drill-down cross-links a subject to Patient Profile,mod_adverse_events returns selected_subject; main.R routes it,Module test asserts drill-down state; profile test consumes it,tests/testthat/test-mod_adverse_events.R
+REQ-MOD-04,Modules,Laboratory shift table + longitudinal + optional eDISH,app/view/mod_laboratory.R,Module test builds shift table,tests/testthat/test-mod_laboratory.R
+REQ-MOD-05,Modules,Time-to-Event KM curve with risk table + stratification,app/view/mod_time_to_event.R,Module tests build KM fit unstratified + stratified,tests/testthat/test-mod_time_to_event.R
+REQ-MOD-06,Modules,Patient Profile single-subject timeline,app/view/mod_patient_profile.R,Module tests drive subject selection + pushed subject,tests/testthat/test-mod_patient_profile.R
+REQ-MOD-07,Modules,Data Quality in-app validation report,app/view/mod_data_quality.R,Module test renders report,tests/testthat/test-mod_data_quality.R
+REQ-QG-01,Quality,Unit test coverage at least 85 percent,covr gate in tests/coverage.R,Coverage script fails build under 85 percent,tests/coverage.R
+REQ-QG-02,Quality,End-to-end test app boots and AE filter updates table,tests/testthat/test-e2e-app.R via shinytest2,Browser-driven e2e test in CI,tests/testthat/test-e2e-app.R
+REQ-QG-03,Quality,Internal package passes R CMD check,triallens package with DESCRIPTION/NAMESPACE/man,rcmdcheck in CI error_on=warning,.github/workflows/ci.yml
+REQ-QG-04,Quality,Code passes lint (tidyverse style),.lintr config; lint_dir in CI,Lint step in CI,.github/workflows/ci.yml
+REQ-DEP-01,Deployment,Production Docker image under 2.5 GB,deploy/Dockerfile multi-stage,docker.yml asserts size < 2.5 GB,.github/workflows/docker.yml
+REQ-DEP-02,Deployment,Header-based auth via ShinyProxy,deploy/shinyproxy/application.yml forwards X-SP-UserId,Reviewed example config; auth unit test,triallens/tests/testthat/test-auth.R
