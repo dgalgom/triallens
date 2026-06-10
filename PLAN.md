@@ -15,6 +15,7 @@ configure clients against for years.
 | Topic | Decision | Rationale |
 |---|---|---|
 | Project framework | **`rhino`** (LGPL-3), "ship source" delivery model | User decision. LGPL-compliant because clients receive source and can replace the rhino component. |
+| Module architecture | **Pure custom Shiny modules** (no `teal`) | User decision. Exact `mod_*` signature for max interface control + clean tests. `teal`/`teal.modules.*` dropped from deps; `tern`/`rtables`/`ggsurvfit` retained for clinical content. Deviation from stated stack, accepted. |
 | License of *our* code | **Apache-2.0** (matches teal stack; patent grant) | Permissive, lets clients/sub-CROs use it; consistent with bundled deps. |
 | R version | Pin **4.4.x** via renv (env has 4.4.2) | Matches `>= 4.4` requirement; 4.4.2 is the floor we lock. |
 | Demo data | `pharmaverseadam` (Apache-2.0+) | Bundled, no PHI, redistributable. |

@@ -1,0 +1,40 @@
+TrialLens
+Copyright 2026 TrialLens
+
+This product includes software developed as part of the pharmaverse and the
+wider R ecosystem. TrialLens itself is licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+Third-party components and their licenses
+=========================================
+
+Apache License 2.0
+------------------
+  teal.modules.* are NOT bundled (pure-custom module architecture chosen),
+  but the following Apache-2.0 components are dependencies:
+  - tern                (clinical tables/plots)        Apache-2.0
+  - rtables             (table engine + exporters)     Apache-2.0
+  - formatters          (rtables companion)            Apache-2.0
+  - pharmaverseadam     (bundled demo ADaM data)       Apache-2.0 (>= 2)
+
+MIT License
+-----------
+  - shiny, bslib                                       MIT
+  - haven                                              MIT
+  - pointblank                                         MIT
+  - ggsurvfit                                          MIT
+  - dplyr, tidyr, purrr, readr, yaml, jsonlite, arrow  MIT
+  - shinytest2, testthat, covr, lintr, styler          MIT
+
+LGPL-3
+------
+  - rhino  (Appsilon)  LGPL-3
+    rhino provides the project structure. TrialLens uses rhino as an
+    unmodified dependency and is distributed to clients WITH SOURCE, so
+    recipients can inspect and replace the rhino component. This satisfies
+    the LGPL-3 relink/replace obligation. rhino's own source is NOT modified
+    or relicensed by TrialLens.
+
+Full license texts are available from each package's CRAN page and within the
+installed package under <pkg>/LICENSE. The Apache-2.0 text governing TrialLens
+is reproduced in the LICENSE file at the repository root.
