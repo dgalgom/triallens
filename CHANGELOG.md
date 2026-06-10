@@ -20,21 +20,42 @@ relevant MAJOR/MINOR entry below, re-run the validation report, and re-deploy.
 
 ## [Unreleased]
 
-### Added
-- Initial template scaffolding: rhino project structure, renv lockfile,
-  Makefile, Apache-2.0 license, NOTICE with third-party attributions.
-- `config/study.yml` contract with schema validation and per-key documentation.
-- Logic core (`app/logic/`): config, ingest (xpt/parquet/rds), ADaM validation
-  (pointblank), variable mapping, header-based auth, JSONL audit log, exporters.
-- Six clinical Shiny modules: study overview, adverse events, laboratory,
-  time-to-event, patient profile, data quality.
-- testthat unit suite, shinytest2 end-to-end suite.
-- Multi-stage Dockerfile, ShinyProxy example, GitHub Actions CI.
-- Quarto docs site and validation pack (RTM + signed-report template).
-
-### Changed
-- Architecture decision: **pure custom Shiny modules** instead of the `teal`
-  framework (per project owner). `teal`/`teal.modules.*` removed from
-  dependencies; `tern`/`rtables`/`ggsurvfit` retained for clinical content.
-
 [Unreleased]: https://example.com/triallens/compare/v0.1.0...HEAD
+
+## [0.1.0] - 2026-06-10
+
+Initial release of the TrialLens template.
+
+### Added
+- Template scaffolding: rhino project structure, renv lockfile, Makefile,
+  Apache-2.0 license, NOTICE with third-party attributions.
+- `config/study.yml` contract with schema validation and per-key documentation
+  (`config/README.md`).
+- Internal R package **{triallens}** holding the logic core: config validation,
+  ingest (xpt/parquet/rds), ADaM validation (pointblank), variable mapping,
+  header-based auth, JSONL audit log, and table/plot exporters. Passes
+  `R CMD check` (status OK) with 98.6% test coverage (56 tests).
+- Demo data generator deriving a coherent five-dataset (ADSL/ADAE/ADLB/ADVS/
+  ADTTE) study from pharmaverseadam.
+- Six clinical Shiny modules in `app/view`: study overview, adverse events
+  (with severity/relatedness filters, AE risk plot, and a drill-down that
+  cross-links to the patient profile), laboratory (shift table, longitudinal,
+  optional eDISH), time-to-event (KM with risk table + stratification),
+  patient profile, and data quality. 17 module tests.
+- shinytest2 end-to-end test (browser-driven; runs in CI).
+- Multi-stage Dockerfile (< 2.5 GB target), ShinyProxy deployment example, and
+  GitHub Actions workflows for CI, Docker build/size, and docs.
+- Quarto docs site (architecture, modules, deployment, sponsor one-pager) and a
+  validation pack: requirements traceability matrix and an executable
+  validation summary with a sign-off process.
+
+### Architecture decisions
+- **Pure custom Shiny modules** instead of the `teal` framework (per project
+  owner). `teal`/`teal.modules.*` are not dependencies; `tern`/`rtables`/
+  `ggsurvfit` provide the clinical content.
+- **Logic in an internal R package** rather than box modules alone, so the
+  analytic core is unit-testable and `R CMD check`-able and the coverage gate
+  is enforceable.
+- **rhino kept, shipped as source** to honour its LGPL-3 license.
+
+[0.1.0]: https://example.com/triallens/releases/tag/v0.1.0

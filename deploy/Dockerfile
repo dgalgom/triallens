@@ -24,6 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev \
       libfreetype6-dev libpng-dev libjpeg-dev libtiff5-dev \
       libharfbuzz-dev libfribidi-dev libgit2-dev zlib1g-dev \
+      libv8-dev \
     && rm -rf /var/lib/apt/lists/*
 
 ENV RENV_CONFIG_REPOS_OVERRIDE=https://packagemanager.posit.co/cran/__linux__/jammy/latest \
@@ -48,6 +49,7 @@ FROM rocker/r-ver:${R_VERSION} AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends \
       libcurl4 libssl3 libxml2 libfontconfig1 libfreetype6 libpng16-16 \
       libjpeg-turbo8 libtiff5 libharfbuzz0b libfribidi0 zlib1g \
+      libv8-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Restored R library (includes triallens) from the build stage.
