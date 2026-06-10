@@ -21,7 +21,8 @@ ui <- function(id, cfg) {
     card_header("Study Overview"),
     layout_columns(
       fill = FALSE,
-      value_box(title = "Subjects (ITT/Safety)", value = uiOutput(ns("n_subj"))),
+      value_box(title = "Subjects (ITT/Safety)",
+                value = uiOutput(ns("n_subj"))),
       value_box(title = "Treatment arms", value = uiOutput(ns("n_arms"))),
       value_box(title = "Completed", value = uiOutput(ns("n_complete")))
     ),

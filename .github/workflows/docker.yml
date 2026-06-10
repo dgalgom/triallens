@@ -1,0 +1,53 @@
+name: Docker
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build image · assert size < 2.5 GB
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/Dockerfile
+          tags: triallens:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Assert image size under 2.5 GB
+        run: |
+          BYTES=$(docker image inspect triallens:ci --format '{{.Size}}')
+          GB=$(awk "BEGIN { printf \"%.2f\", ${BYTES} / 1000000000 }")
+          echo "Image size: ${GB} GB"
+          awk "BEGIN { exit !(${BYTES} < 2500000000) }" || {
+            echo "::error::Image ${GB} GB exceeds the 2.5 GB budget."
+            exit 1
+          }
+
+      - name: Smoke-test the container
+        run: |
+          docker run -d --name triallens_smoke -p 3838:3838 triallens:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3838/ >/dev/null 2>&1; then
+              echo "App responded on :3838"; ok=1; break
+            fi
+            sleep 5
+          done
+          docker logs triallens_smoke || true
+          docker rm -f triallens_smoke
+          test "${ok:-0}" = "1"

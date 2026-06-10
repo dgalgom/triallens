@@ -71,8 +71,8 @@ server <- function(id, data, cfg, audit) {
   moduleServer(id, function(input, output, session) {
     trt <- cfg$mapping$treatment_var
     subj_var <- cfg$mapping$subject_var
-    risk_ref <- cfg$modules$adverse_events$risk_ref %||% cfg$mapping$treatment_ref
-    pop_flag <- cfg$flags$analysis_population
+    risk_ref <- cfg$modules$adverse_events$risk_ref %||%
+      cfg$mapping$treatment_ref
 
     audit("module_open", list())
 
@@ -91,7 +91,8 @@ server <- function(id, data, cfg, audit) {
                    df$AEREL != "NOT RELATED", , drop = FALSE]
       }
       soc <- input$soc
-      if (!is.null(soc) && !identical(soc, "All") && "AEBODSYS" %in% names(df)) {
+      if (!is.null(soc) && !identical(soc, "All") &&
+            "AEBODSYS" %in% names(df)) {
         df <- df[df$AEBODSYS == soc, , drop = FALSE]
       }
       df

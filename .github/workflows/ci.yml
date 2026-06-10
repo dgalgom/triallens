@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: lint · test · coverage · R CMD check
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      # Use the Posit binary mirror for fast, compile-free installs.
+      RENV_CONFIG_REPOS_OVERRIDE: https://packagemanager.posit.co/cran/__linux__/jammy/latest
+      NOT_CRAN: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.4.2"
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          # renv.lock drives the app library; these are the tooling packages
+          # CI needs on top of it.
+          extra-packages: |
+            any::renv
+            any::lintr
+            any::covr
+            any::testthat
+            any::rcmdcheck
+            any::rprojroot
+
+      - name: Restore renv library
+        run: Rscript -e 'renv::restore(prompt = FALSE)'
+
+      - name: Install Chrome (for shinytest2 e2e)
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install internal triallens package
+        run: R CMD INSTALL --no-multiarch --with-keep.source triallens
+
+      - name: Lint
+        run: Rscript -e 'lintr::lint_dir("app"); lintr::lint_dir("tests")'
+
+      - name: R CMD check (triallens)
+        run: |
+          Rscript -e 'rcmdcheck::rcmdcheck("triallens", args = c("--no-manual", "--as-cran"), error_on = "warning")'
+
+      - name: Generate demo data
+        run: Rscript -e 'source("data/demo/make_demo_data.R")'
+
+      - name: Module + e2e tests
+        run: Rscript -e 'options(box.path = getwd()); testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
+
+      - name: Coverage gate (>= 85%)
+        run: Rscript tests/coverage.R

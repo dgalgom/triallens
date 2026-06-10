@@ -1,7 +1,11 @@
 linters:
   linters_with_defaults(
     line_length_linter = line_length_linter(80),
-    object_name_linter = object_name_linter(c("snake_case", "symbols", "SNAKE_CASE"))
+    object_name_linter = object_name_linter(c("snake_case", "symbols", "SNAKE_CASE")),
+    # {box} attaches imported names at module load; lintr's static analysis
+    # cannot see them and reports spurious "no visible binding" warnings.
+    # This is the rhino-recommended configuration for box-based projects.
+    object_usage_linter = NULL
   )
 exclusions:
   list(
