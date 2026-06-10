@@ -1,0 +1,33 @@
+Package: triallens
+Title: TrialLens Clinical Review Logic Core
+Version: 0.1.0
+Authors@R:
+    person("TrialLens", role = c("aut", "cre"),
+           email = "noreply@example.com")
+Description: Internal logic core for the TrialLens clinical data review
+    dashboard template. Provides configuration loading and validation, ADaM
+    data ingestion (xpt/parquet/rds), structural validation via pointblank,
+    study variable mapping, header-based authentication, an append-only audit
+    log, and table/plot exporters. Consumed by the rhino Shiny application.
+License: Apache License (>= 2)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Depends:
+    R (>= 4.4)
+Imports:
+    arrow,
+    flextable,
+    formatters,
+    ggplot2,
+    haven,
+    jsonlite,
+    officer,
+    pointblank,
+    stats,
+    tools,
+    yaml
+Suggests:
+    rtables,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3

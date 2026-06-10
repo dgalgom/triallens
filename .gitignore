@@ -29,5 +29,9 @@ docs/.quarto/
 covr_report/
 tests/shinytest2/**/_snaps/**/*.new.png
 
+# R package check artifacts
+*.Rcheck/
+*.tar.gz
+
 # Docker
 *.tar

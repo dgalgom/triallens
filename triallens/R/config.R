@@ -1,7 +1,3 @@
-box::use(
-  yaml[read_yaml],
-)
-
 #' Read and validate a TrialLens study configuration
 #'
 #' Reads the per-client `study.yml`, validates it against the bundled schema,
@@ -12,14 +8,15 @@ box::use(
 #' @param schema_path Path to the schema YAML used for validation.
 #'
 #' @return A validated configuration list.
+#' @importFrom yaml read_yaml
 #' @export
 tl_read_config <- function(path = "config/study.yml",
                            schema_path = "config/study.schema.yml") {
   if (!file.exists(path)) {
     stop(sprintf("Config file not found: '%s'", path), call. = FALSE)
   }
-  cfg <- read_yaml(path)
-  schema <- read_yaml(schema_path)
+  cfg <- yaml::read_yaml(path)
+  schema <- yaml::read_yaml(schema_path)
   tl_validate_config(cfg, schema)
 }
 
@@ -122,5 +119,3 @@ tl_enabled_modules <- function(cfg) {
   }
   sprintf("%s: expected %s, got %s", path, type, class(value)[1])
 }
-
-`%||%` <- function(x, y) if (is.null(x)) y else x

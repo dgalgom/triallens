@@ -1,7 +1,3 @@
-box::use(
-  jsonlite[toJSON, unbox],
-)
-
 #' Append a meaningful action to the audit log
 #'
 #' Writes a single JSON object per line (JSONL) to an append-only log. Each
@@ -19,6 +15,7 @@ box::use(
 #'
 #' @return TRUE if a record was written, FALSE if auditing is disabled,
 #'   invisibly.
+#' @importFrom jsonlite toJSON unbox
 #' @export
 tl_audit <- function(event, user, module, state = list(), cfg,
                      time = Sys.time()) {
@@ -36,14 +33,15 @@ tl_audit <- function(event, user, module, state = list(), cfg,
   }
 
   record <- list(
-    ts = unbox(format(as.POSIXct(time, tz = "UTC"),
-                       "%Y-%m-%dT%H:%M:%OS3Z", tz = "UTC")),
-    user = unbox(user %||% NA_character_),
-    module = unbox(module %||% NA_character_),
-    event = unbox(event),
+    ts = jsonlite::unbox(format(as.POSIXct(time, tz = "UTC"),
+                                "%Y-%m-%dT%H:%M:%OS3Z", tz = "UTC")),
+    user = jsonlite::unbox(user %||% NA_character_),
+    module = jsonlite::unbox(module %||% NA_character_),
+    event = jsonlite::unbox(event),
     state = state
   )
-  line <- toJSON(record, auto_unbox = FALSE, null = "null", na = "null")
+  line <- jsonlite::toJSON(record, auto_unbox = FALSE, null = "null",
+                           na = "null")
   cat(line, "\n", file = path, sep = "", append = TRUE)
   invisible(TRUE)
 }
@@ -55,6 +53,7 @@ tl_audit <- function(event, user, module, state = list(), cfg,
 #' @param path Path to the JSONL audit log.
 #'
 #' @return A list of parsed records (one per line).
+#' @importFrom jsonlite fromJSON
 #' @export
 tl_read_audit <- function(path) {
   if (!file.exists(path)) {
@@ -64,5 +63,3 @@ tl_read_audit <- function(path) {
   lines <- lines[nzchar(trimws(lines))]
   lapply(lines, jsonlite::fromJSON, simplifyVector = FALSE)
 }
-
-`%||%` <- function(x, y) if (is.null(x)) y else x

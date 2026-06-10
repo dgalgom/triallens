@@ -1,0 +1,72 @@
+# TrialLens study.yml schema.
+# Dialect: each node has `type` and optional `required`, `values`, `fields`.
+# Types: string | numeric | logical | enum | list | character_vector | any
+fields:
+  study:
+    type: list
+    required: true
+    fields:
+      name:        { type: string,  required: true }
+      protocol_id: { type: string,  required: true }
+      sponsor:     { type: string,  required: true }
+      triallens_version: { type: string, required: true }
+  branding:
+    type: list
+    required: true
+    fields:
+      logo:            { type: string, required: false }
+      primary_color:   { type: string, required: true }
+      secondary_color: { type: string, required: true }
+      font_base:       { type: string, required: false }
+  data:
+    type: list
+    required: true
+    fields:
+      format:   { type: enum, required: true, values: [xpt, parquet, rds] }
+      path:     { type: string, required: true }
+      datasets:
+        type: list
+        required: true
+        fields:
+          ADSL:  { type: string, required: true }
+          ADAE:  { type: string, required: true }
+          ADLB:  { type: string, required: true }
+          ADVS:  { type: string, required: true }
+          ADTTE: { type: string, required: true }
+  mapping:
+    type: list
+    required: true
+    fields:
+      treatment_var:   { type: string, required: true }
+      treatment_ref:   { type: string, required: true }
+      visit_var:       { type: string, required: true }
+      visit_order_var: { type: string, required: true }
+      subject_var:     { type: string, required: true }
+  modules:
+    type: list
+    required: true
+    fields:
+      study_overview:  { type: list, required: false }
+      adverse_events:  { type: list, required: false }
+      laboratory:      { type: list, required: false }
+      time_to_event:   { type: list, required: false }
+      patient_profile: { type: list, required: false }
+      data_quality:    { type: list, required: false }
+  flags:
+    type: list
+    required: true
+    fields:
+      analysis_population: { type: string, required: true }
+      itt_flag:            { type: string, required: false }
+  auth:
+    type: list
+    required: true
+    fields:
+      header:             { type: string, required: true }
+      anonymous_fallback: { type: string, required: false }
+  audit:
+    type: list
+    required: true
+    fields:
+      path:    { type: string,  required: true }
+      enabled: { type: logical, required: true }

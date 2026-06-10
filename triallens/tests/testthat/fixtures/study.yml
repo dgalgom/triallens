@@ -1,0 +1,52 @@
+# TrialLens study configuration.
+# This is the ONLY file that changes to boot the app against a new study.
+# Every key is documented in config/README.md.
+
+study:
+  name: "TrialLens Demo Study"
+  protocol_id: "TL-001"
+  sponsor: "Demo Sponsor Inc."
+  triallens_version: "0.1.0"
+
+branding:
+  logo: "app/static/logo.png"
+  primary_color: "#1B5E61"
+  secondary_color: "#C8A84B"
+  font_base: "Inter"
+
+data:
+  format: "parquet"          # xpt | parquet | rds
+  path: "data/demo"          # directory containing the dataset files
+  datasets:                  # ADaM class -> filename (without extension)
+    ADSL: "adsl"
+    ADAE: "adae"
+    ADLB: "adlb"
+    ADVS: "advs"
+    ADTTE: "adtte"
+
+mapping:
+  treatment_var: "TRT01A"    # actual treatment arm variable
+  treatment_ref: "Placebo"   # reference arm for risk / KM comparisons
+  visit_var: "AVISIT"
+  visit_order_var: "AVISITN"
+  subject_var: "USUBJID"
+
+modules:
+  study_overview:  { enabled: true }
+  adverse_events:  { enabled: true, risk_ref: "Placebo" }
+  laboratory:      { enabled: true, edish: true }
+  time_to_event:   { enabled: true, strata: ["SEX", "AGEGR1"] }
+  patient_profile: { enabled: true }
+  data_quality:    { enabled: true }
+
+flags:
+  analysis_population: "SAFFL"
+  itt_flag: "ITTFL"
+
+auth:
+  header: "X-SP-UserId"      # HTTP header carrying the authenticated user id
+  anonymous_fallback: "anonymous"
+
+audit:
+  path: "logs/audit.jsonl"
+  enabled: true

@@ -40,5 +40,3 @@ tl_user_from_request <- function(req, cfg) {
   }
   as.character(value)
 }
-
-`%||%` <- function(x, y) if (is.null(x)) y else x

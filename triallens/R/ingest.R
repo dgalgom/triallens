@@ -1,9 +1,3 @@
-box::use(
-  haven[read_xpt],
-  arrow[read_parquet],
-  tools[file_path_sans_ext],
-)
-
 #' Read a single ADaM dataset from disk
 #'
 #' Supports SAS transport (`.xpt` via haven), Parquet (via arrow), and native
@@ -13,14 +7,16 @@ box::use(
 #' @param format One of "xpt", "parquet", or "rds".
 #'
 #' @return A data frame.
+#' @importFrom haven read_xpt
+#' @importFrom arrow read_parquet
 #' @export
 tl_read_dataset <- function(path, format) {
   if (!file.exists(path)) {
     stop(sprintf("Dataset file not found: '%s'", path), call. = FALSE)
   }
   df <- switch(format,
-    xpt = read_xpt(path),
-    parquet = as.data.frame(read_parquet(path)),
+    xpt = haven::read_xpt(path),
+    parquet = as.data.frame(arrow::read_parquet(path)),
     rds = readRDS(path),
     stop(sprintf("Unsupported data format: '%s'", format), call. = FALSE)
   )
