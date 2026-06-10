@@ -1,0 +1,78 @@
+---
+title: "Modules"
+---
+
+Each module is enabled or disabled in `config/study.yml` under `modules`. The
+tables below list what each module shows, the key variables it consumes, and
+its module-specific options.
+
+## Study Overview
+
+Enrollment/disposition value boxes (subjects, treatment arms, completed) and a
+{tern} demographics table broken down by treatment arm with an overall column.
+
+- **Consumes (ADSL):** treatment variable; `AGE`, `SEX`, `RACE`, `AGEGR1`
+  (whichever are present); `EOSSTT` for the completion count.
+- **Export:** demographics table to `.docx`.
+
+## Adverse Events
+
+AE summary by System Organ Class / Preferred Term across arms, with severity
+and relatedness filters and a SOC selector. An AE risk plot compares each
+preferred term's incidence in the active arms versus the reference arm
+(`risk_ref`) with a Fisher exact p-value, plotted volcano-style. A subject
+drill-down pushes the selected subject to the Patient Profile module.
+
+- **Consumes (ADAE):** `AEBODSYS`, `AEDECOD`, `AESEV`, `AEREL`, subject id;
+  uses ADSL as the column-count denominator.
+- **Options:** `risk_ref` — the comparison arm for the risk plot.
+- **Export:** AE table to `.docx`.
+
+## Laboratory
+
+A baseline-to-worst shift table (baseline range index × post-baseline range
+index by arm), a longitudinal spaghetti plot per analyte, and an optional eDISH
+(Hy's Law) scatter of peak ALT vs peak total bilirubin in multiples of the
+upper limit of normal.
+
+- **Consumes (ADLB):** `PARAMCD`, `PARAM`, `AVAL`, `AVISIT`/`AVISITN`,
+  `ANRIND`, `BNRIND`, `ANRHI` (for eDISH).
+- **Options:** `edish: true|false`.
+- **Export:** shift table to `.docx`.
+
+## Time-to-Event
+
+Kaplan–Meier curve with a confidence band, censor marks, and a risk table
+(via {ggsurvfit}), optionally stratified by a configured ADSL variable.
+
+- **Consumes (ADTTE):** `AVAL`, `CNSR` (CDISC convention: 1 = censored,
+  0 = event), treatment variable, plus any stratifier.
+- **Options:** `strata` — a list of ADSL variables offered as stratifiers.
+- **Export:** KM plot to `.png`.
+
+## Patient Profile
+
+A single-subject adverse-event timeline coloured by severity, with a subject
+metadata panel. The subject can be chosen directly or pushed in from the AE
+drill-down.
+
+- **Consumes:** ADSL (subject metadata), ADAE (`ASTDY`, `AENDY`, `AEDECOD`,
+  `AESEV`).
+
+## Data Quality
+
+The on-boot {pointblank} validation report for each ADaM dataset, with a
+pass/fail summary per dataset. Consumes the pre-computed validation result, not
+the raw data.
+
+## Required ADaM variables
+
+Structural checks enforce a minimum set per class (see `config/README.md`):
+
+| Class | Required |
+|---|---|
+| ADSL | `STUDYID`, `USUBJID`, `TRT01A`, `SAFFL`, `AGE`, `SEX` |
+| ADAE | `STUDYID`, `USUBJID`, `AEDECOD`, `AEBODSYS`, `AESEV`, `TRTEMFL` |
+| ADLB | `STUDYID`, `USUBJID`, `PARAMCD`, `PARAM`, `AVAL`, `AVISIT` |
+| ADVS | `STUDYID`, `USUBJID`, `PARAMCD`, `PARAM`, `AVAL`, `AVISIT` |
+| ADTTE | `STUDYID`, `USUBJID`, `PARAMCD`, `AVAL`, `CNSR` |

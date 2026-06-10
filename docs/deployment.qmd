@@ -1,0 +1,72 @@
+---
+title: "Deployment"
+---
+
+TrialLens ships as a Docker image fronted by ShinyProxy (or Posit Connect),
+which authenticates the user and forwards their identity to the container.
+
+## Build the image
+
+```bash
+make docker          # docker build -f deploy/Dockerfile -t triallens:latest .
+make docker-size     # build, then assert the image is under 2.5 GB
+```
+
+The build is multi-stage: a build stage restores the `renv.lock` library from
+the Posit binary mirror and installs the internal `{triallens}` package; a slim
+runtime stage carries only the runtime shared libraries, the restored library,
+and the application. The container runs as a non-root user.
+
+## Run locally
+
+```bash
+docker run --rm -p 3838:3838 triallens:latest
+# then open http://localhost:3838
+```
+
+On first run the entrypoint generates the bundled demo data if no dataset is
+mounted, so the image is runnable out of the box.
+
+## Point it at a real study
+
+1. Place the study's ADaM files where `data.path` in `study.yml` points (mount
+   a read-only volume over `data/`).
+2. Edit `config/study.yml`: dataset filenames, variable `mapping`, enabled
+   `modules`, branding, and `flags`.
+3. Set `TRIALLENS_STUDY_CONFIG` if the config lives at a non-default path.
+
+No image rebuild is needed for configuration changes — mount the new config and
+data.
+
+## Authentication
+
+TrialLens does not authenticate users itself; it trusts a reverse proxy to do
+so and to inject the user id in an HTTP header. The header name is configured
+in `study.yml`:
+
+```yaml
+auth:
+  header: X-SP-UserId        # ShinyProxy default
+  anonymous_fallback: anonymous
+```
+
+`deploy/shinyproxy/application.yml` is a worked example: it forwards
+`#{proxy.userId}` as `X-SP-UserId` and mounts the study data and audit volumes.
+Replace the example `simple` auth with your identity provider (OIDC, SAML,
+LDAP) before production use, and never commit real credentials.
+
+## Audit trail
+
+With `audit.enabled: true`, meaningful actions append to the JSONL file at
+`audit.path`, each line carrying the authenticated user, module, event,
+state, and a UTC timestamp. Mount `logs/` to a persistent, append-only volume
+so the trail survives container restarts.
+
+## Configuration validation
+
+The app fails fast on an invalid config, reporting every problem at once. To
+check a config without launching:
+
+```r
+triallens::tl_read_config("config/study.yml", "config/study.schema.yml")
+```

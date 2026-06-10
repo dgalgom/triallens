@@ -1,0 +1,27 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "TrialLens"
+  description: "Configurable CDISC ADaM clinical data review dashboard."
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: architecture.qmd
+        text: Architecture
+      - href: modules.qmd
+        text: Modules
+      - href: deployment.qmd
+        text: Deployment
+      - href: one-pager.qmd
+        text: One-pager
+  page-footer: "TrialLens | Apache-2.0 | see NOTICE for third-party licenses"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-copy: true
+    code-overflow: wrap

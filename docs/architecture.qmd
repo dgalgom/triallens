@@ -1,0 +1,71 @@
+---
+title: "Architecture"
+---
+
+## Layering
+
+TrialLens separates **logic** from **presentation** so the analytic core can be
+tested and validated on its own.
+
+| Layer | Location | Responsibility |
+|---|---|---|
+| Configuration | `config/study.yml` (+ `study.schema.yml`) | The single per-client contract: data location, variable mapping, enabled modules, branding, auth, audit. |
+| Logic core | `triallens/` (internal R package) | Read config, ingest datasets, validate ADaM structure, apply the canonical mapping, write the audit trail, export tables/plots. |
+| Application shell | `app.R`, `app/main.R`, `app/logic/app_setup.R` | Bootstrap once at load (read → load → validate → map), build the themed navbar, wire auth + per-module audit, route cross-module links. |
+| Modules | `app/view/mod_*.R` | One self-contained Shiny module per review area; calls `triallens::` and renders. |
+
+## Why an internal package for the logic
+
+box modules (used by rhino) are not visible to `covr` or `R CMD check`, which
+made the ≥85% coverage gate and a clean package check impossible to satisfy
+through box alone. Moving the logic into a conventional R package gives native
+roxygen docs, `R CMD check`, and coverage — the package currently passes
+`R CMD check` with status OK and reports **98.6%** test coverage.
+
+## The module contract
+
+Every module exposes exactly two functions. This interface is intended to be
+stable across versions; new modules conform to it rather than changing it.
+
+```r
+# UI: receives the validated config so it can label, theme, and conditionally
+# render controls (e.g. only show the eDISH tab when modules.laboratory.edish).
+ui <- function(id, cfg) { ... }
+
+# Server: receives a *reactive* data list, the config, and an audit closure.
+# Modules are pure consumers of `data` — they never re-read files. Returning a
+# reactive lets a module publish state (e.g. the AE drill-down subject) that
+# main.R routes to another module.
+server <- function(id, data, cfg, audit, ...) { ... }
+```
+
+Two modules take extra arguments via `...`:
+
+- **Patient Profile** additionally receives `selected_subject`, a reactive fed
+  by the Adverse Events drill-down.
+- **Data Quality** receives `validation` (the pre-computed {pointblank} result)
+  instead of `data`, since structural checks run once at boot.
+
+## Canonical mapping
+
+Studies name variables differently. `mapping` in `study.yml` declares the
+study's names; `triallens::tl_apply_mapping()` adds canonical companion columns
+(`TL_TRT`, `TL_VISIT`, `TL_VISITN`, `TL_SUBJID`) so module code is
+study-agnostic. The original columns are preserved.
+
+## Data flow at boot
+
+1. `tl_read_config()` validates `study.yml` against the schema, collecting all
+   errors before failing.
+2. `tl_load_study()` reads each dataset in the configured format.
+3. `tl_validate_study()` runs a {pointblank} agent per ADaM class.
+4. `tl_apply_mapping()` adds the canonical columns.
+5. The result (`cfg`, `data`, `validation`) is shared read-only across
+   sessions; modules receive `data` as a reactive.
+
+## Auditing
+
+`main.R` builds a per-module audit closure that stamps each event with the
+authenticated user and module. Modules call `audit(event, state)` on meaningful
+actions (module open, filter change, drill-down, export). Records append to a
+JSONL file (`audit.path`), one line per event, with an ISO-8601 UTC timestamp.

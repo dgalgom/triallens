@@ -1,0 +1,41 @@
+---
+title: "TrialLens"
+subtitle: "Configurable CDISC ADaM clinical data review dashboard"
+---
+
+TrialLens is a reusable R/Shiny application template for reviewing CDISC ADaM
+trial data. A single configuration file (`config/study.yml`) points the app at
+a study's datasets, maps the study's variable names onto canonical columns,
+toggles modules, and applies branding — **no code changes are required** to
+stand it up against a new study.
+
+## What you get
+
+- **Six review modules**: Study Overview, Adverse Events, Laboratory,
+  Time-to-Event, Patient Profile, and Data Quality.
+- **Three ingestion formats**: SAS transport (`.xpt`), Parquet, and RDS.
+- **Validation on load**: every dataset is structurally checked with
+  {pointblank}; failures surface in the Data Quality module.
+- **Regulatory-friendly outputs**: tables export to Word/PDF via {rtables};
+  plots export to PNG/SVG.
+- **Security scaffolding**: header-based authentication (ShinyProxy / Posit
+  Connect) and an append-only JSONL audit trail.
+
+## How it fits together
+
+```
+config/study.yml ──► triallens (internal R package: read, validate, map,
+                      audit, export) ──► app/view modules (Shiny) ──► browser
+```
+
+The analytic logic lives in the internal **{triallens}** package so it can be
+unit-tested and `R CMD check`-ed independently of the Shiny layer. The modules
+are thin: they call `triallens::` functions and render results.
+
+## Next steps
+
+- [Architecture](architecture.qmd) — the layering and the long-lived module
+  contract.
+- [Modules](modules.qmd) — what each module shows and the variables it needs.
+- [Deployment](deployment.qmd) — Docker + ShinyProxy, auth, and audit.
+- [One-pager](one-pager.qmd) — a non-technical overview for sponsors.
