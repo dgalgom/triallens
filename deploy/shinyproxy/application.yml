@@ -1,0 +1,54 @@
+# Example ShinyProxy configuration for TrialLens.
+#
+# ShinyProxy authenticates the user, launches one TrialLens container per
+# session, and proxies to it. It forwards the authenticated user id in the
+# header named by `proxy.container-wait-time`/`server` settings below; the app
+# reads that header (config/study.yml -> auth.header: X-SP-UserId) to populate
+# the audit trail.
+#
+# This is a deployment example, not a turn-key secrets file: replace the
+# auth block with your identity provider and never commit real credentials.
+
+proxy:
+  title: TrialLens
+  port: 8080
+  # --- Authentication ------------------------------------------------------
+  # 'simple' is shown for local evaluation only. For production use 'openid',
+  # 'saml', 'ldap', or 'webservice' and remove the inline users below.
+  authentication: simple
+  # ShinyProxy forwards the authenticated user id to the container in this
+  # header; it must match config/study.yml -> auth.header.
+  users:
+    - name: reviewer
+      password: changeme
+      groups: [reviewers]
+
+  # --- Container backend ---------------------------------------------------
+  docker:
+    internal-networking: true
+
+  specs:
+    - id: triallens
+      display-name: TrialLens - Clinical Data Review
+      description: CDISC ADaM review dashboard
+      container-image: triallens:latest
+      # Per-session env. The user header is injected by ShinyProxy; we also
+      # pin the study config that the container should load.
+      container-env:
+        TRIALLENS_STUDY_CONFIG: config/study.yml
+      # Mount the client study's ADaM data and audit log volume read/write.
+      container-volumes:
+        - "/srv/triallens/studies/demo:/home/triallens/app/data/demo:ro"
+        - "/srv/triallens/audit:/home/triallens/app/logs:rw"
+      port: 3838
+      # Forward the authenticated user id; TrialLens reads X-SP-UserId.
+      http-headers:
+        X-SP-UserId: "#{proxy.userId}"
+      access-groups: [reviewers]
+
+server:
+  forward-headers-strategy: native
+
+logging:
+  file:
+    name: shinyproxy.log
