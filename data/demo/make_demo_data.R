@@ -28,14 +28,16 @@ adsl <- adsl |>
 # with no AE are censored at their last known study day. This keeps a single
 # USUBJID universe across all five datasets.
 set.seed(42)
+# Count only treatment-emergent AEs (start day >= 1); AEs recorded with a
+# non-positive ASTDY pre-date treatment and must not yield a negative survival
+# time. Subjects with no post-baseline AE are censored below.
 first_ae <- adae |>
+  dplyr::filter(!is.na(.data$ASTDY), .data$ASTDY >= 1) |>
   dplyr::group_by(.data$USUBJID) |>
   dplyr::summarise(
-    aetime = suppressWarnings(min(.data$ASTDY, na.rm = TRUE)),
+    aetime = min(.data$ASTDY),
     .groups = "drop"
-  ) |>
-  dplyr::mutate(aetime = dplyr::if_else(is.finite(.data$aetime),
-                                        .data$aetime, NA_real_))
+  )
 
 adtte <- adsl |>
   dplyr::select(

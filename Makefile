@@ -14,8 +14,9 @@ demo: ## Cache pharmaverseadam demo data and launch the app locally
 	$(R) -e 'source("data/demo/make_demo_data.R")'
 	$(R) -e 'shiny::runApp("app.R", port = 3838, launch.browser = TRUE)'
 
-test: ## Run the testthat unit suite
-	$(R) -e 'testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
+test: ## Run the testthat unit suite (modules + internal package)
+	$(R) -e 'options(box.path = getwd()); testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
+	$(R) -e 'testthat::test_local("triallens")'
 
 coverage: ## Compute coverage of app/logic and fail under 85%
 	$(R) -e 'source("tests/coverage.R")'
