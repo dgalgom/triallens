@@ -27,14 +27,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libv8-dev \
     && rm -rf /var/lib/apt/lists/*
 
-ENV RENV_CONFIG_REPOS_OVERRIDE=https://packagemanager.posit.co/cran/__linux__/jammy/latest \
+# The base image is Ubuntu 24.04 "noble"; use the matching Posit binary
+# mirror so packages install as precompiled binaries (no build toolchain).
+ENV RENV_CONFIG_REPOS_OVERRIDE=https://packagemanager.posit.co/cran/__linux__/noble/latest \
     RENV_PATHS_LIBRARY=/usr/local/lib/R/site-library \
     RENV_CONFIG_PAK_ENABLED=FALSE
 
 WORKDIR /build
 
 # Restore dependencies first (layer-cached unless renv.lock changes).
-RUN R -e "install.packages('renv', repos = 'https://packagemanager.posit.co/cran/__linux__/jammy/latest')"
+RUN R -e "install.packages('renv', repos = 'https://packagemanager.posit.co/cran/__linux__/noble/latest')"
 COPY renv.lock renv.lock
 RUN R -e "renv::restore(lockfile = 'renv.lock', prompt = FALSE)"
 
@@ -46,9 +48,11 @@ RUN R CMD INSTALL --no-multiarch --with-keep.source triallens
 FROM rocker/r-ver:${R_VERSION} AS runtime
 
 # Runtime-only shared libraries (no -dev headers, no compilers).
+# Package names follow Ubuntu 24.04 "noble" (the rocker/r-ver:4.4.2 base),
+# including the time_t64 transition renames (libcurl4t64, libssl3t64, etc.).
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      libcurl4 libssl3 libxml2 libfontconfig1 libfreetype6 libpng16-16 \
-      libjpeg-turbo8 libtiff5 libharfbuzz0b libfribidi0 zlib1g \
+      libcurl4t64 libssl3t64 libxml2 libfontconfig1 libfreetype6 libpng16-16t64 \
+      libjpeg-turbo8 libtiff6 libharfbuzz0b libfribidi0 zlib1g \
       libv8-dev \
     && rm -rf /var/lib/apt/lists/*
 

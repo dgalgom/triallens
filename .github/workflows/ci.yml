@@ -30,8 +30,13 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          # renv.lock drives the app library; these are the tooling packages
-          # CI needs on top of it.
+          # No DESCRIPTION at the repo root (this is a rhino app, not a
+          # package); the package lives in triallens/. Resolve its deps from
+          # there, and add the CI tooling on top. renv::restore() below then
+          # reconciles the full app library against renv.lock.
+          packages: |
+            deps::triallens
+            any::sessioninfo
           extra-packages: |
             any::renv
             any::lintr

@@ -38,6 +38,20 @@ relevant MAJOR/MINOR entry below, re-run the validation report, and re-deploy.
 - **GitHub Pages** publishing: the docs workflow now renders the Quarto site
   and deploys it to Pages; the executable validation summary render moved to
   the CI workflow.
+- **Live demo** hosted on shinyapps.io, linked from the README and docs site.
+
+### Fixed
+- **CI** dependency resolution: the repo root has no `DESCRIPTION` (it is a
+  rhino app, not a package), so `setup-r-dependencies` now resolves
+  `deps::triallens` from the package subdirectory instead of defaulting to a
+  non-existent root project.
+- **Docker** build on the Ubuntu 24.04 "noble" base (`rocker/r-ver:4.4.2`):
+  switched the Posit binary mirror from `jammy` to `noble` and updated the
+  runtime apt packages to their noble names, including the `time_t64`
+  transition (`libcurl4t64`, `libssl3t64`, `libpng16-16t64`, `libtiff6`).
+- **shinyapps.io deploy** bundle now includes `rhino.yml` (required by
+  `rhino::app()` at boot) and installs the internal package with
+  `subdir = "triallens"`.
 
 [Unreleased]: https://github.com/dgalgom/triallens/compare/v0.1.0...HEAD
 
