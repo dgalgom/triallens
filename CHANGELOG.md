@@ -39,7 +39,7 @@ relevant MAJOR/MINOR entry below, re-run the validation report, and re-deploy.
   and deploys it to Pages; the executable validation summary render moved to
   the CI workflow.
 
-[Unreleased]: https://example.com/triallens/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/dgalgom/triallens/compare/v0.1.0...HEAD
 
 ## [0.1.0] - 2026-06-10
 
@@ -77,4 +77,4 @@ Initial release of the TrialLens template.
   is enforceable.
 - **rhino kept, shipped as source** to honour its LGPL-3 license.
 
-[0.1.0]: https://example.com/triallens/releases/tag/v0.1.0
+[0.1.0]: https://github.com/dgalgom/triallens/releases/tag/v0.1.0
