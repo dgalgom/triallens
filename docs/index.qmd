@@ -11,6 +11,11 @@ stand it up against a new study.
 
 ![The TrialLens dashboard running against the bundled demo study.](images/overview.png){.tl-shot}
 
+::: {.callout-tip appearance="simple"}
+**Try the live demo:** explore a hosted instance of the bundled demo study at
+[**dgalgom.shinyapps.io/triallens-demo**](https://dgalgom.shinyapps.io/triallens-demo/){target="_blank"}.
+:::
+
 New here? Take the [interface tour](user-guide.qmd), or read why teams adopt it
 in [TrialLens as a service](business.qmd).
 

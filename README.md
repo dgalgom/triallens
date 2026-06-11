@@ -25,8 +25,9 @@
   <img src="docs/images/overview.png" alt="TrialLens dashboard" width="900" />
 </p>
 
-> **Live demo:** _coming soon_ — a hosted instance of the demo study for
-> hands-on inspection. (See [Deploy a live demo](#deploy-a-live-demo).)
+> **Live demo:** **<https://dgalgom.shinyapps.io/triallens-demo/>** — a hosted
+> instance of the bundled demo study for hands-on inspection. (See
+> [Deploy a live demo](#deploy-a-live-demo) to publish your own.)
 
 ## Why TrialLens
 

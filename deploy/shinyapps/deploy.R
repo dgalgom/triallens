@@ -25,9 +25,11 @@
 #    locally; install triallens from the public GitHub repo so the manifest
 #    records a resolvable GitHub source rather than a local path:
 #
-#      remotes::install_github("dgalgom/triallens")
+#      remotes::install_github("dgalgom/triallens", subdir = "triallens")
 #
-#    (The block below does this automatically if triallens is missing.)
+#    (The package source lives in the triallens/ subdirectory of the repo, so
+#    the subdir argument is required. The block below does this automatically
+#    if triallens is missing.)
 # ---------------------------------------------------------------------------
 
 stopifnot(file.exists("app.R"))  # must run from the project root
@@ -53,7 +55,8 @@ if (nrow(rsconnect::accounts()) == 0L) {
 # --- ensure the internal package is installed from a resolvable source ------
 if (!requireNamespace("triallens", quietly = TRUE)) {
   message("Installing triallens from GitHub (dgalgom/triallens)...")
-  remotes::install_github("dgalgom/triallens", upgrade = "never")
+  remotes::install_github("dgalgom/triallens", subdir = "triallens",
+                          upgrade = "never")
 }
 
 # --- ensure the demo data exists so it is bundled --------------------------
@@ -68,7 +71,8 @@ if (!file.exists("data/demo/adsl.parquet")) {
 # library, and VCS noise.
 app_files <- c(
   "app.R",
-  "config.yml",
+  "rhino.yml",     # required: rhino::app() reads it at boot
+  "config.yml",    # rhino app config (log level + study_config path)
   ".Rprofile",
   list.files("app", recursive = TRUE, full.names = TRUE),
   list.files("config", pattern = "\\.ya?ml$", full.names = TRUE),

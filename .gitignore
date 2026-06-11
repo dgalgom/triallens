@@ -35,3 +35,6 @@ tests/shinytest2/**/_snaps/**/*.new.png
 
 # Docker
 *.tar
+
+# rsconnect deployment records (local state; not part of the repo)
+rsconnect/

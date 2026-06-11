@@ -29,6 +29,9 @@ website:
       - href: one-pager.qmd
         text: One-pager
     right:
+      - text: Live demo
+        href: https://dgalgom.shinyapps.io/triallens-demo/
+        target: _blank
       - icon: github
         href: https://github.com/dgalgom/triallens
         aria-label: GitHub
