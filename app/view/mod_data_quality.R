@@ -1,7 +1,8 @@
 box::use(
   shiny[NS, moduleServer, reactive, renderUI, uiOutput, selectInput, tags,
         req],
-  bslib[card, card_header, layout_sidebar, sidebar, value_box],
+  bslib[card, card_header, layout_sidebar, sidebar],
+  bsicons[bs_icon],
   pointblank[get_agent_report],
   htmltools[as.tags],
 )
@@ -16,10 +17,12 @@ box::use(
 ui <- function(id, cfg) {
   ns <- NS(id)
   card(
-    card_header("Data Quality"),
+    card_header(tags$span(bs_icon("clipboard2-check"), " Data Quality")),
     layout_sidebar(
       sidebar = sidebar(
+        title = "Datasets",
         uiOutput(ns("dataset_picker")),
+        tags$hr(),
         uiOutput(ns("status"))
       ),
       uiOutput(ns("report"))
@@ -54,13 +57,16 @@ server <- function(id, validation, cfg, audit) {
 
     output$status <- renderUI({
       tags$div(
+        class = "d-flex flex-column gap-2",
         lapply(names(passed), function(nm) {
           ok <- isTRUE(passed[[nm]])
-          tags$p(
-            tags$strong(nm), ": ",
+          tags$div(
+            class = "d-flex justify-content-between align-items-center",
+            tags$span(class = "fw-semibold", nm),
             tags$span(
-              style = sprintf("color:%s;",
-                              if (ok) "#2E7D32" else "#C62828"),
+              class = sprintf("tl-pill %s",
+                              if (ok) "tl-pill-pass" else "tl-pill-fail"),
+              bs_icon(if (ok) "check-circle-fill" else "x-circle-fill"),
               if (ok) "PASS" else "FAIL"
             )
           )

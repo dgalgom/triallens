@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TrialLens logo">
+  <defs>
+    <linearGradient id="tl-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1B5E61"/>
+      <stop offset="100%" stop-color="#0E3537"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#tl-g)"/>
+  <!-- lens ring -->
+  <circle cx="28" cy="28" r="13" fill="none" stroke="#C8A84B" stroke-width="3.5"/>
+  <!-- baseline / pulse trace through the lens -->
+  <path d="M18 29 H24 l3 -7 4 13 3 -6 h6"
+        fill="none" stroke="#ffffff" stroke-width="2.6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- handle -->
+  <rect x="37" y="37" width="14" height="5" rx="2.5"
+        transform="rotate(45 37 37)" fill="#C8A84B"/>
+</svg>

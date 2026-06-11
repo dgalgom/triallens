@@ -1,0 +1,184 @@
+// TrialLens custom theme layer.
+// Loaded on top of bslib's Bootstrap 5 defaults via bs_add_rules(). The brand
+// colours and fonts are injected as Sass defaults by app_setup.R; the rules
+// below add the professional polish (navbar, cards, value boxes, tables).
+
+// ---------------------------------------------------------------------------
+// Defaults (overridable by branding, but provide sensible fallbacks)
+// ---------------------------------------------------------------------------
+$tl-radius: 0.625rem !default;
+$tl-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08) !default;
+$tl-shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08), 0 2px 4px rgba(16, 24, 40, 0.04) !default;
+
+// ---------------------------------------------------------------------------
+// Global
+// ---------------------------------------------------------------------------
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.005em;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+// ---------------------------------------------------------------------------
+// Navbar — a solid branded bar with a subtle gradient and crisp active state
+// ---------------------------------------------------------------------------
+.navbar {
+  box-shadow: $tl-shadow-md;
+  background-image: linear-gradient(
+    100deg,
+    $primary 0%,
+    mix($primary, black, 88%) 100%
+  );
+  border-bottom: 3px solid $secondary;
+
+  .navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-link {
+    font-weight: 500;
+    border-radius: 0.4rem;
+    margin: 0 0.1rem;
+    transition: background-color 0.15s ease-in-out;
+
+    &:hover { background-color: rgba(255, 255, 255, 0.12); }
+    &.active {
+      background-color: rgba(255, 255, 255, 0.18);
+      font-weight: 600;
+    }
+  }
+
+  .navbar-text {
+    opacity: 0.85;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Cards — soft elevation, refined headers
+// ---------------------------------------------------------------------------
+.card {
+  border: 1px solid var(--bs-border-color-translucent);
+  border-radius: $tl-radius;
+  box-shadow: $tl-shadow-sm;
+  transition: box-shadow 0.2s ease;
+
+  &:hover { box-shadow: $tl-shadow-md; }
+
+  .card-header {
+    font-weight: 600;
+    background-color: transparent;
+    border-bottom: 1px solid var(--bs-border-color-translucent);
+    letter-spacing: -0.01em;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Value boxes — tabular numerals, accent left border, calm background
+// ---------------------------------------------------------------------------
+.bslib-value-box {
+  border-radius: $tl-radius;
+  box-shadow: $tl-shadow-sm;
+
+  .value-box-value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .value-box-title {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.72rem;
+    opacity: 0.85;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Tables — clinical tables (rtables HTML output) need readable density
+// ---------------------------------------------------------------------------
+.rtables-all-zero-rows,
+table.rtables {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+
+  thead th {
+    font-weight: 600;
+    border-bottom: 2px solid var(--bs-border-color);
+  }
+  tbody tr:hover { background-color: var(--bs-tertiary-bg); }
+}
+
+// ---------------------------------------------------------------------------
+// Buttons & inputs
+// ---------------------------------------------------------------------------
+.btn {
+  font-weight: 500;
+  border-radius: 0.5rem;
+}
+
+.btn-primary, .btn-secondary {
+  box-shadow: $tl-shadow-sm;
+}
+
+.form-control, .form-select, .selectize-input {
+  border-radius: 0.5rem;
+}
+
+// Sidebar within layout_sidebar — a calmer panel
+.bslib-sidebar-layout > .sidebar {
+  background-color: var(--bs-tertiary-bg);
+  border-right: 1px solid var(--bs-border-color-translucent);
+}
+
+// ---------------------------------------------------------------------------
+// Nav tabs (within modules) — pill-ish, accented underline
+// ---------------------------------------------------------------------------
+.nav-tabs {
+  border-bottom: 1px solid var(--bs-border-color);
+
+  .nav-link {
+    font-weight: 500;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--bs-secondary-color);
+
+    &:hover { border-bottom-color: var(--bs-border-color); }
+    &.active {
+      color: $primary;
+      background: transparent;
+      border-bottom: 2px solid $primary;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Small status pills for the data-quality / pass-fail indicators
+// ---------------------------------------------------------------------------
+.tl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.tl-pill-pass { background: rgba(25, 135, 84, 0.12); color: #198754; }
+.tl-pill-fail { background: rgba(220, 53, 69, 0.12); color: #dc3545; }
+
+// A compact app footer used inside module pages or the navbar tray.
+.tl-footer {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}

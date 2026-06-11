@@ -9,10 +9,12 @@ study:
   triallens_version: "0.1.0"
 
 branding:
-  logo: "app/static/logo.png"
+  logo: "app/static/logo.svg"  # served at /static; "" falls back to an icon
   primary_color: "#1B5E61"
   secondary_color: "#C8A84B"
   font_base: "Inter"
+  font_heading: "Inter"
+  font_code: "JetBrains Mono"
 
 data:
   format: "parquet"          # xpt | parquet | rds

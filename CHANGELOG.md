@@ -20,6 +20,25 @@ relevant MAJOR/MINOR entry below, re-run the validation report, and re-deploy.
 
 ## [Unreleased]
 
+### Added
+- **Professional theme layer.** A custom Bootstrap 5 SCSS layer
+  (`app/static/scss/triallens.scss`) adds a branded gradient navbar, elevated
+  cards, refined value boxes and tables, status pills, and tabular numerals.
+  Typography now uses configurable Google fonts (base/heading/code).
+- **Light/dark mode toggle** in the navbar.
+- **Branded navbar** with an optional logo (`branding.logo`, default
+  `app/static/logo.svg`) and two new branding keys (`font_heading`,
+  `font_code`); the whole UI re-skins from `primary_color` / `secondary_color`.
+- **Value boxes** gained icons and accent themes; module card headers carry
+  icons and inline export buttons; the Data Quality status list uses
+  pass/fail pills.
+- **User guide** documentation page with an annotated, screenshot-driven tour
+  of every module, plus a **"TrialLens as a service"** page covering the value
+  proposition, target buyers, packaging tiers, and delivery model.
+- **GitHub Pages** publishing: the docs workflow now renders the Quarto site
+  and deploys it to Pages; the executable validation summary render moved to
+  the CI workflow.
+
 [Unreleased]: https://example.com/triallens/compare/v0.1.0...HEAD
 
 ## [0.1.0] - 2026-06-10

@@ -5,23 +5,45 @@ project:
 website:
   title: "TrialLens"
   description: "Configurable CDISC ADaM clinical data review dashboard."
+  favicon: assets/logo.svg
+  search:
+    location: navbar
   navbar:
+    logo: assets/logo.svg
+    title: "TrialLens"
     left:
       - href: index.qmd
         text: Home
-      - href: architecture.qmd
-        text: Architecture
-      - href: modules.qmd
-        text: Modules
-      - href: deployment.qmd
-        text: Deployment
+      - href: user-guide.qmd
+        text: User guide
+      - text: Technical
+        menu:
+          - href: architecture.qmd
+            text: Architecture
+          - href: modules.qmd
+            text: Modules
+          - href: deployment.qmd
+            text: Deployment
+      - href: business.qmd
+        text: For buyers
       - href: one-pager.qmd
         text: One-pager
-  page-footer: "TrialLens | Apache-2.0 | see NOTICE for third-party licenses"
+    right:
+      - icon: github
+        href: https://github.com/your-org/triallens
+        aria-label: GitHub
+  page-footer:
+    left: "TrialLens - Apache-2.0. See NOTICE for third-party licenses."
+    right: "Built with R, Shiny, rhino and the pharmaverse."
 
 format:
   html:
-    theme: cosmo
+    theme:
+      - cosmo
+      - assets/theme.scss
     toc: true
+    toc-depth: 3
     code-copy: true
     code-overflow: wrap
+    grid:
+      content-mode: standard

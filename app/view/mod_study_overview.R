@@ -2,6 +2,7 @@ box::use(
   shiny[NS, moduleServer, reactive, reactiveValues, renderUI, uiOutput,
         downloadHandler, downloadButton, tags, req],
   bslib[card, card_header, card_body, layout_columns, value_box],
+  bsicons[bs_icon],
   rtables[build_table, basic_table, split_cols_by, add_overall_col],
   tern[analyze_vars],
   htmltools[HTML],
@@ -17,19 +18,30 @@ box::use(
 #' @export
 ui <- function(id, cfg) {
   ns <- NS(id)
-  card(
-    card_header("Study Overview"),
+  tags$div(
     layout_columns(
       fill = FALSE,
-      value_box(title = "Subjects (ITT/Safety)",
-                value = uiOutput(ns("n_subj"))),
-      value_box(title = "Treatment arms", value = uiOutput(ns("n_arms"))),
-      value_box(title = "Completed", value = uiOutput(ns("n_complete")))
+      value_box(
+        title = "Subjects (ITT/Safety)", value = uiOutput(ns("n_subj")),
+        showcase = bs_icon("people-fill"), theme = "primary"
+      ),
+      value_box(
+        title = "Treatment arms", value = uiOutput(ns("n_arms")),
+        showcase = bs_icon("diagram-3-fill"), theme = "secondary"
+      ),
+      value_box(
+        title = "Completed", value = uiOutput(ns("n_complete")),
+        showcase = bs_icon("check2-circle"), theme = "success"
+      )
     ),
-    card_body(
-      tags$h5("Demographics"),
-      downloadButton(ns("dl_demo"), "Download (.docx)"),
-      uiOutput(ns("demo_table"))
+    card(
+      card_header(
+        tags$span(bs_icon("table"), " Demographics"),
+        downloadButton(ns("dl_demo"), "Word (.docx)",
+                       class = "btn-sm btn-outline-secondary float-end"),
+        class = "d-flex justify-content-between align-items-center"
+      ),
+      card_body(uiOutput(ns("demo_table")))
     )
   )
 }

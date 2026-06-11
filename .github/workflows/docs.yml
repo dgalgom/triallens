@@ -1,51 +1,53 @@
 name: Docs
 
+# Render the Quarto documentation site and publish it to GitHub Pages.
+# The site pages are static (no executable R chunks), so this job needs only
+# Quarto. The executable validation summary is rendered separately in CI.
+
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment; newer runs supersede in-progress ones.
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  render:
-    name: render Quarto site + validation summary
+  build:
+    name: Render Quarto site
     runs-on: ubuntu-latest
-    env:
-      RENV_CONFIG_REPOS_OVERRIDE: https://packagemanager.posit.co/cran/__linux__/jammy/latest
     steps:
       - uses: actions/checkout@v4
 
-      - uses: r-lib/actions/setup-r@v2
-        with:
-          r-version: "4.4.2"
-          use-public-rspm: true
-
       - uses: quarto-dev/quarto-actions/setup@v2
-
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          extra-packages: |
-            any::renv
-            any::knitr
-            any::rmarkdown
-
-      - name: Restore renv library
-        run: Rscript -e 'renv::restore(prompt = FALSE)'
-
-      - name: Install internal triallens package
-        run: R CMD INSTALL --no-multiarch --with-keep.source triallens
 
       - name: Render documentation site
         run: quarto render docs
 
-      - name: Render validation summary
-        run: quarto render validation/validation_summary.qmd
-
-      - name: Upload rendered site
-        uses: actions/upload-artifact@v4
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: triallens-docs
           path: docs/_site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    # Only publish from the default branch, never from pull requests.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

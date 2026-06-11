@@ -26,6 +26,8 @@ jobs:
           r-version: "4.4.2"
           use-public-rspm: true
 
+      - uses: quarto-dev/quarto-actions/setup@v2
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           # renv.lock drives the app library; these are the tooling packages
@@ -37,6 +39,8 @@ jobs:
             any::testthat
             any::rcmdcheck
             any::rprojroot
+            any::knitr
+            any::rmarkdown
 
       - name: Restore renv library
         run: Rscript -e 'renv::restore(prompt = FALSE)'
@@ -62,3 +66,6 @@ jobs:
 
       - name: Coverage gate (>= 85%)
         run: Rscript tests/coverage.R
+
+      - name: Render executable validation summary
+        run: quarto render validation/validation_summary.qmd

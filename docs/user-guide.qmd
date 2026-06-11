@@ -1,0 +1,100 @@
+---
+title: "User guide"
+subtitle: "A tour of the TrialLens interface"
+---
+
+This guide walks a reviewer through the TrialLens dashboard, screen by screen.
+No coding is required: you open the app in a browser, sign in through your
+organisation's single sign-on, and explore.
+
+The screenshots below are from the bundled demo study (a synthetic CDISC ADaM
+dataset, 306 subjects). Your study's name, branding, and which pages appear are
+controlled by a single configuration file.
+
+## Getting around
+
+The top navigation bar carries the study name and logo on the left, the review
+pages in the middle, the protocol/sponsor on the right, and a **light/dark
+mode** toggle in the far corner. Click a page name to switch views.
+
+## Study Overview
+
+Opens on a set of headline figures — enrolled subjects, treatment arms, and
+completions — followed by a demographics table broken down by arm with an
+overall column. Use **Word (.docx)** to export the table for a report.
+
+![Study Overview: enrollment headline figures and a demographics table by arm.](images/overview.png){.tl-shot}
+
+**Answers:** Who is enrolled, in which arms, and how do the groups compare?
+
+## Adverse Events
+
+The sidebar filters the data by **severity**, **relatedness**, and **system
+organ class**. The centre panel lists adverse-event counts by SOC and preferred
+term across arms. The right panel is an **AE risk plot**: each point is a
+preferred term, positioned by how much more often it occurs on treatment versus
+the reference arm (x-axis) and the strength of that difference (y-axis) — a fast
+way to spot safety signals. Pick a subject under *Inspect subject in Patient
+Profile* to jump straight to their timeline.
+
+![Adverse Events: severity/relatedness filters, the SOC/PT table, and the AE risk plot.](images/adverse-events.png){.tl-shot}
+
+**Answers:** Which adverse events occur, how severe, and are they more common on
+treatment?
+
+## Laboratory
+
+Tabs cover a **shift table** (how lab values move from baseline to worst
+post-baseline, by arm), a **longitudinal plot** of values over time per analyte,
+and — when enabled — an **eDISH / Hy's-Law** scatter of peak ALT against peak
+total bilirubin for liver-safety screening.
+
+![Laboratory: shift table, longitudinal trends, and optional eDISH liver-safety view.](images/laboratory.png){.tl-shot}
+
+**Answers:** Are lab values shifting abnormally? Any liver-safety signals?
+
+## Time-to-Event
+
+A **Kaplan–Meier** curve with a confidence band, censor marks, and a **risk
+table** underneath (subjects at risk and events over time). Use *Stratify by* to
+split the curves by a baseline factor. Export the plot with **Download plot
+(.png)**.
+
+![Time-to-Event: Kaplan–Meier curves with confidence bands and a risk table.](images/time-to-event.png){.tl-shot}
+
+**Answers:** How do the treatment groups differ over time?
+
+## Patient Profile
+
+A single subject's adverse events on a **timeline**, coloured by severity, with
+a metadata panel. Choose a subject from the picker, or arrive here from the
+Adverse Events drill-down.
+
+![Patient Profile: a single-subject adverse-event timeline coloured by severity.](images/patient-profile.png){.tl-shot}
+
+**Answers:** What happened to a specific patient, on a timeline?
+
+## Data Quality
+
+The sidebar shows a **PASS/FAIL** badge for each dataset; the main panel is the
+full structural-validation report for the selected dataset, run automatically
+when the data loaded. This is the place to confirm the underlying data is
+complete and well-formed before trusting the other pages.
+
+![Data Quality: per-dataset PASS/FAIL badges and the full validation report.](images/data-quality.png){.tl-shot}
+
+**Answers:** Is the underlying data complete and well-formed?
+
+## Exporting and oversight
+
+- **Tables** export to Word (`.docx`); **plots** export to PNG. Files are ready
+  to drop into reports and submissions.
+- Every meaningful action (opening a page, changing a filter, drilling down,
+  exporting) is written to an **audit trail**, so review activity is traceable.
+
+## Standing up your own study
+
+A new study needs only a configuration change — datasets, variable mapping,
+which pages to show, and branding. See [Deployment](deployment.qmd) for
+running the container behind your SSO, and [Modules](modules.qmd) for the
+variables each page expects.

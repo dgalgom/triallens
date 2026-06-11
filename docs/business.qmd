@@ -1,0 +1,109 @@
+---
+title: "TrialLens as a service"
+subtitle: "How it eases clinical development, and how enterprises adopt it"
+---
+
+## The problem it solves
+
+Between database lock and a clean signal-detection read, study teams burn weeks
+on the same plumbing on **every** trial: someone wires a bespoke Shiny or
+Spotfire view to the ADaM datasets, hand-builds demographic and AE tables,
+re-derives Kaplan–Meier curves, and re-implements data-integrity checks. That
+work is non-differentiating, rarely reused across studies, and — because it is
+custom each time — has to be re-validated each time.
+
+Medical monitors and safety scientists, meanwhile, wait on statistical
+programming for every new cut and every ad-hoc question ("show me the SEVERE
+AEs for subject 1043"), which slows the feedback loop that actually protects
+patients.
+
+**TrialLens removes the per-study plumbing.** It is a pre-built, pre-validated
+review layer over standard CDISC ADaM data. Point it at a study's datasets,
+edit one configuration file, and the team gets a browser dashboard covering
+enrollment, adverse events, labs (including Hy's-Law/eDISH), time-to-event, a
+single-patient timeline, and an automated data-quality report — with no
+bespoke development.
+
+## Where it saves time and risk
+
+| Pain today | With TrialLens |
+|---|---|
+| Custom dashboard rebuilt per study | One template; a config file points it at the new study |
+| Re-validation of each bespoke build | Validate the template **once**; reuse the evidence across studies |
+| Monitors blocked on programming for every cut | Self-service exploration and filtering in the browser |
+| Data issues found late | Structural checks run on every load; a Data Quality page surfaces pass/fail |
+| Outputs re-formatted by hand | Tables export to Word/PDF, plots to PNG/SVG, ready for reports |
+| "Who looked at what?" is unanswerable | Append-only audit trail on every meaningful action |
+
+The economic argument is reuse: the engineering and validation cost is paid
+once and amortised across a sponsor's or CRO's entire portfolio, instead of
+being re-incurred per protocol.
+
+## Who buys it, and why
+
+- **Small & mid-size biotech** without an internal Shiny/visualisation team —
+  they get an enterprise-grade review tool without building or staffing one.
+- **CROs** standardising delivery across many sponsors — one validated tool,
+  re-skinned and re-pointed per client, instead of N bespoke builds.
+- **Functional service providers / biometrics groups** who want medical
+  monitors self-serving so statistical programming is freed for analysis.
+
+The common thread: organisations that run **multiple** ADaM-based studies and
+want a repeatable, audit-ready review layer rather than throwaway custom code.
+
+## How it is positioned as a product
+
+TrialLens is a **template plus a validation pack**, not a one-off app:
+
+- **Configuration over code.** A new study is a `study.yml` change — datasets,
+  variable mapping, enabled modules, branding, auth. No engineering per study.
+- **Validation that travels.** It ships a requirements traceability matrix, an
+  automated test suite, and an executable validation summary the client's
+  quality team can review and sign — so a deployment can be qualified, and the
+  evidence is reused study to study.
+- **Versioned, per-client releases.** Semantic versioning lets each study pin a
+  known, validated release and adopt improvements on its own schedule (see the
+  packaging tiers below).
+- **Runs on the client's terms.** A self-contained container behind their SSO
+  (ShinyProxy / Posit Connect), on their infrastructure or a managed host. Data
+  never leaves their environment.
+
+## Packaging and delivery model
+
+These tiers are illustrative of how a commercial offering would be structured;
+they describe scope, not a price list.
+
+| Tier | What it includes | Typical buyer |
+|---|---|---|
+| **Template licence** | The versioned template, demo data, docs, and the validation pack. Self-hosted. | Teams with their own platform/IT who just need the validated tool. |
+| **Deploy & qualify** | Licence + assisted deployment behind the client's SSO + a signed installation/operational qualification against their environment. | Sponsors needing a qualified, GxP-aligned install. |
+| **Managed service** | Hosting, monitoring, upgrades, and per-study configuration handled for the client. | Small biotech with no platform team. |
+| **Custom modules** | New review modules or study-specific views built to the same contract and validation standard. | Sponsors with a non-standard endpoint or therapeutic-area need. |
+
+Recurring revenue comes from the licence/subscription and the managed service;
+project revenue from deployment/qualification and custom-module work. Because
+the module contract is stable, custom work extends the template rather than
+forking it — each engagement strengthens the core product.
+
+## Why it is defensible
+
+- **Validation is the moat.** The hard, expensive part of selling into regulated
+  clinical workflows is not the charts — it is the qualification evidence and
+  the audit/oversight posture. TrialLens packages that, and reuses it.
+- **Standards-based.** Built on CDISC ADaM and the pharmaverse ({tern},
+  {rtables}, {pointblank}, {ggsurvfit}), so it speaks the data the industry
+  already produces, with no proprietary lock-in on the data side.
+- **Separation of concerns.** Analytic logic lives in a tested R package; the UI
+  is a thin, re-skinnable layer. That keeps the validated core stable while the
+  presentation flexes per client.
+
+## What a buyer evaluates
+
+1. **Fit** — do their ADaM datasets meet the required-variable contract? (See
+   [Modules](modules.qmd).)
+2. **Deployment** — does it slot behind their SSO and infrastructure? (See
+   [Deployment](deployment.qmd).)
+3. **Qualification** — can their QA sign the validation summary? (See the
+   *Validation* materials.)
+4. **Roadmap** — can it grow to their endpoints via custom modules built to the
+   same contract? (See [Architecture](architecture.qmd).)

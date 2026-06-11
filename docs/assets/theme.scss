@@ -1,0 +1,48 @@
+/*-- scss:defaults --*/
+// TrialLens documentation theme — brand-aligned with the application.
+$primary:   #1B5E61;
+$secondary: #C8A84B;
+$body-color: #1f2933;
+$link-color: #1B5E61;
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI",
+  "Helvetica Neue", sans-serif;
+$headings-font-weight: 600;
+$border-radius: 0.5rem;
+
+/*-- scss:rules --*/
+body { -webkit-font-smoothing: antialiased; letter-spacing: -0.005em; }
+
+h1, h2, h3, h4 { letter-spacing: -0.02em; }
+
+.navbar {
+  background-image: linear-gradient(100deg, #1B5E61 0%, #103537 100%) !important;
+  border-bottom: 3px solid #C8A84B;
+}
+.navbar .navbar-brand,
+.navbar .nav-link { color: rgba(255, 255, 255, 0.92) !important; }
+.navbar .nav-link:hover { color: #fff !important; }
+
+// Lead paragraph under a page subtitle
+.subtitle { color: $secondary; font-weight: 500; }
+
+// Tables: clean, readable, tabular figures
+table {
+  font-variant-numeric: tabular-nums;
+  thead th { border-bottom: 2px solid $primary; }
+}
+
+// Callout-ish emphasis for the value tables
+.table > :not(caption) > * > * { padding: 0.6rem 0.75rem; }
+
+// Code blocks
+pre { border-radius: $border-radius; }
+
+img { border-radius: $border-radius; }
+
+// A simple screenshot frame for interface walkthroughs
+.tl-shot {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 16px rgba(16, 24, 40, 0.10);
+  margin: 1rem 0;
+}

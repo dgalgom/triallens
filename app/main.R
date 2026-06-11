@@ -1,7 +1,7 @@
 box::use(
   shiny[moduleServer, NS, reactive, reactiveVal, tags, observe,
         getDefaultReactiveDomain],
-  bslib[page_navbar, nav_panel, nav_spacer, nav_item],
+  bslib[page_navbar, nav_panel, nav_spacer, nav_item, input_dark_mode],
   bsicons[bs_icon],
   config,
   triallens[tl_user_from_request, tl_audit],
@@ -71,19 +71,43 @@ ui <- function(id) {
 
   do.call(page_navbar, c(
     list(
-      title = cfg$study$name,
+      title = .brand(cfg),
+      window_title = sprintf("%s — TrialLens", cfg$study$name),
       theme = tl_theme(cfg),
-      id = ns("nav")
+      id = ns("nav"),
+      fillable = TRUE
     ),
     panels,
     list(
       nav_spacer(),
       nav_item(tags$span(
         class = "navbar-text",
-        sprintf("%s | %s", cfg$study$protocol_id, cfg$study$sponsor)
-      ))
+        sprintf("%s \u00b7 %s", cfg$study$protocol_id, cfg$study$sponsor)
+      )),
+      nav_item(input_dark_mode(id = ns("dark_mode"), mode = "light"))
     )
   ))
+}
+
+# Navbar brand: optional logo image plus the study name. The logo path in
+# config is relative to the project root (e.g. "app/static/logo.svg"); rhino
+# serves "app/static/<f>" at "/static/<f>".
+.brand <- function(cfg) {
+  logo <- cfg$branding$logo
+  name <- cfg$study$name
+  if (!is.null(logo) && nzchar(logo) && file.exists(logo)) {
+    tags$span(
+      class = "d-inline-flex align-items-center gap-2",
+      tags$img(src = sub("^app/", "", logo), height = "26",
+               alt = cfg$study$sponsor, class = "tl-brand-logo"),
+      tags$span(name)
+    )
+  } else {
+    tags$span(
+      class = "d-inline-flex align-items-center gap-2",
+      bs_icon("clipboard2-pulse"), tags$span(name)
+    )
+  }
 }
 
 #' @export

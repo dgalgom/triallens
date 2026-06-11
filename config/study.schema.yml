@@ -18,6 +18,8 @@ fields:
       primary_color:   { type: string, required: true }
       secondary_color: { type: string, required: true }
       font_base:       { type: string, required: false }
+      font_heading:    { type: string, required: false }
+      font_code:       { type: string, required: false }
   data:
     type: list
     required: true

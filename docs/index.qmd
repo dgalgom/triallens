@@ -9,6 +9,11 @@ a study's datasets, maps the study's variable names onto canonical columns,
 toggles modules, and applies branding — **no code changes are required** to
 stand it up against a new study.
 
+![The TrialLens dashboard running against the bundled demo study.](images/overview.png){.tl-shot}
+
+New here? Take the [interface tour](user-guide.qmd), or read why teams adopt it
+in [TrialLens as a service](business.qmd).
+
 ## What you get
 
 - **Six review modules**: Study Overview, Adverse Events, Laboratory,
