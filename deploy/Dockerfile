@@ -53,7 +53,7 @@ FROM rocker/r-ver:${R_VERSION} AS runtime
 RUN apt-get update && apt-get install -y --no-install-recommends \
       libcurl4t64 libssl3t64 libxml2 libfontconfig1 libfreetype6 libpng16-16t64 \
       libjpeg-turbo8 libtiff6 libharfbuzz0b libfribidi0 zlib1g \
-      libv8-dev \
+      libwebp7 libcairo2 libv8-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Restored R library (includes triallens) from the build stage.

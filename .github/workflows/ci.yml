@@ -16,7 +16,8 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       # Use the Posit binary mirror for fast, compile-free installs.
-      RENV_CONFIG_REPOS_OVERRIDE: https://packagemanager.posit.co/cran/__linux__/jammy/latest
+      # ubuntu-latest is Ubuntu 24.04 "noble", so use the matching mirror.
+      RENV_CONFIG_REPOS_OVERRIDE: https://packagemanager.posit.co/cran/__linux__/noble/latest
       NOT_CRAN: "true"
     steps:
       - uses: actions/checkout@v4
